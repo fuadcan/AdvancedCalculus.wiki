@@ -1,1 +1,1 @@
-Welcome to the Machine Learning in R wiki!
+Welcome to MSCI 271 - Advanced Calculus and Numerical Analysis documentation
