@@ -15,11 +15,6 @@ To install a library all you need is to call `install.packages()`:
 install.packages("igraph")
 ```
 
-    Installing package into ‘/home/ludwig/R/x86_64-pc-linux-gnu-library/3.4’
-    (as ‘lib’ is unspecified)
-    Warning message in install.packages("igraph"):
-    “installation of package ‘igraph’ had non-zero exit status”
-
 This will connect to CRAN to download and set the igraph package.
 
 ## Installing from GitHub 
