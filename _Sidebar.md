@@ -2,6 +2,5 @@ Advanced Calculus in R
 =======
 
 0. [[Introduction]]
-1. [[Data Read/Write]]
    1. [Installing R and RStudio](Installing_R_and_RStudio)
    1. [Installing Packages](Installing_Packages)
