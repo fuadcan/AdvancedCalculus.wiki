@@ -11,6 +11,8 @@ R doesn't come with an interface but only have a console to run your codes. The 
 #### R with Rstudio
 <img src="rstudio.png" alt="Drawing"/>
 
+## Why R?
+There are several reasons to learn R:
 
 ### 1. Easy Syntax / Steep Learning Curve
 
