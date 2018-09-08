@@ -1,0 +1,76 @@
+---
+output:
+  pdf_document: default
+  html_document: default
+---
+
+# What is R
+R is a statistical programming language that is an extension of non-free S and S+ languages. Its name is R-project because it was re-initiated as an open-source (which can also mean free) by a group of developers after when it has broken its shelf into machine learning, data science and web developing. It was started as a language just as C, C++ or Java but the motivation was to perform mathematical/statistical analysis and visualize data which was (and is) demanding too much effort in other languages.
+
+## Rstudio
+R doesn't come with an interface but only have a console to run your codes. The lack of a good interface makes it hard to use and distracting users. To have a MATLAB-like view, we will be using Rstudio IDE, a cloth that make R look more beautiful than it is.
+
+#### R
+```{r, out.width = "300px", echo=FALSE}
+knitr::include_graphics("R_terminal.png")
+```
+\pagebreak
+
+#### R with Rstudio
+
+```{r, out.width = "500px", echo=FALSE}
+knitr::include_graphics("rstudio.png")
+```
+
+## Why R?
+There are several reasons to learn R:
+
+### 1. Easy Syntax / Steep Learning Curve
+
+ - Its syntax is easy to grasp.
+ - A code for a given task can be written much shorter compared to other languages
+ - Thus it is easy to learn and has a steep learning curve.
+
+### 2. Open Source
+
+ - R is open-source.
+ - Thus it is adapted to new developments rapidly, and vast majority of the packages are also open-source/free.
+
+### 3. Community
+
+ - R has a wide community that cannot be beaten easily
+ - New models, algorithms are adapted rapidly
+ - Has a wide spectrum of packages 
+ - Any problem in the programs architecture or bugs in package is solved immediately
+ - The community consists of academicians, professionals whose motivations are gaining reputation instead of growing money. 
+ 
+### 4. Popularity and Salary
+ - Its popularity have been increasing in the last decade.
+ - Due to its strong libraries and ease of use, it is prefered by developers
+
+
+```{r, out.width = "300px", echo=FALSE}
+knitr::include_graphics("1*lOEJf3tEoWCHYoWEg69A7g.jpeg")
+```
+
+
+__Source:__ https://medium.com/@ChallengeRocket/top-10-of-programming-languages-with-the-highest-salaries-in-2017-4390f468256e
+
+```{r, out.width = "500px", echo=FALSE}
+knitr::include_graphics("salary_graph_devtype-1-1429x1000.png")
+```
+__Source:__ https://stackoverflow.blog/2017/06/15/developers-use-spaces-make-money-use-tabs/
+
+### Benchmarks
+R is not a computer programming software, so compared to its competitors it is not considerably fast. However packages that require high computations are usually written in other languages such as C++, Fortran and whenever a code of such packages is run in R, the computations are done externally and the outputs are returned to R.
+
+<img src="https://julialang.org/images/benchmarks.svg" style="width: 1000px;"/>
+```{r, out.width = "500px", echo=FALSE}
+knitr::include_graphics("benchmarks.png")
+```
+
+__Source:__ https://julialang.org/
+
+
+## In this course
+We will be using R to perform numerical analysis and visualize functions to observe their behaviour in different intervals. In some of your assignments, you will be asked to write scripts to plot a function, solve equations numerically and report them. To this end we will be introducing you to this new language; how to install, import/create series, manipulate data, write and plot functions, save your outputs etc.

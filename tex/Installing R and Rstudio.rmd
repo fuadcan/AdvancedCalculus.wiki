@@ -1,3 +1,8 @@
+---
+output:
+  pdf_document: default
+  html_document: default
+---
 
 
 # How to Install R and Rstudio
@@ -7,23 +12,37 @@ Installation in Windows and Mac is pretty straightforward, just download,open in
 ### Windows
 
 The installation files can be downloaded from the following links:
+
 * R project: Go to https://cran.r-project.org/bin/windows/base/ and click _Download R x.x.x for Windows_.
 * Rstudio: Go to https://www.rstudio.com/products/rstudio/download/. At the below of the page under _Installers for Supported Platforms_ title click on __RStudio 1.1.xxx - Windows Vista/7/8/10__.
 
 #### Installation
-1. Install R first. The setup wizard will guide you. Important note: If you are using a 64 bit computer, uncheck the 32 bit installation files at the last step of the wizard.
-2. Install Rstudio. It will detect the location of R, so you don't need to specify anything in the installation wizard.
+1. Install R first:
+    * Open the R installation file. The setup wizard will guide you, you don't need to specify anything, follow the default procedures until the last step.
+    * Important note: If you are using a 64 bit computer (you most probably are), uncheck the 32 bit installation files __at the last step of the installation wizard__.
+2. Install Rstudio:
+    * Open Rstudio installation file. 
+    * It will detect the location of R, so you don't need to specify anything in the installation wizard. Follow the instructions and done!
 
 
 ### (Mac) OS X 
 
 The installation files can be downloaded from the following links:
-* R project: Go to https://cran.r-project.org/bin/macosx/ and _Download R-x.x.x.pkg_ on the right.
+
+* R project: Go to https://cran.r-project.org/bin/macosx/ and click on _Download R-x.x.x.pkg_ on the right.
+* (Optional) Go to https://www.xquartz.org/ and download XQuartz-2.x.xx.dmg. 
 * Rstudio: Go to https://www.rstudio.com/products/rstudio/download/. At the below of the page under _Installers for Supported Platforms_ title click on __RStudio 1.1.xxx - Mac OS X 10.6+ (64-bit)__.
 
 #### Installation
-1. Install R first. The setup wizard will guide you. 
-2. Install Rstudio. Just like general applications, follow the instructions in installation wizard.
+1. Install R first: 
+    * Open the R installation file. 
+    * The setup wizard will guide you, you don't need to specify anything, follow the default procedures.
+2. (Optional) Install Xquartz:
+    * Open the Xquartz installation file.
+    * As in R installation follow the default procedures.
+3. Install Rstudio: 
+    * Open the Rstudio installation file
+    * A window will pop up and ask you to drag Rstudio to Applications folder. Drag Rstudio to Applications and done!
 
 #### Still having problems?
 If you have struggles, don't hesitate to mail to fcbeylunioglu@uwaterloo.ca or fcbeylun@uwaterloo.ca
