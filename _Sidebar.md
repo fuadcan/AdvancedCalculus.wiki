@@ -8,4 +8,3 @@ Advanced Calculus in R
 2. [[Visualization]]
    1. [[ggplot2]]
    1. [[plotly]]
-3. [[Regressions]]
