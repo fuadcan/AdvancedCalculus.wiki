@@ -6,9 +6,7 @@ R is a statistical programming language that is an extension of non-free S and S
 R doesn't come with an interface but only have a console to run your codes. The lack of a good interface makes it hard to use and distracting users. To have a MATLAB-like view, we will be using Rstudio IDE, a cloth that make R look more beautiful than it is.
 
 #### R
-<img src="R_terminal.png" alt="Drawing" width="300px" height="500px"/>
-
-
+<img src="R_terminal.png" alt="Drawing" width="500px"/>
 
 
 #### R with Rstudio
@@ -40,7 +38,7 @@ There are several reasons to learn R:
  - Its popularity have been increasing in the last decade.
  - Due to its strong libraries and ease of use, it is prefered by developers
 
-<img src="https://cdn-images-1.medium.com/max/1000/1*lOEJf3tEoWCHYoWEg69A7g.jpeg" style="width: 500px;"/>
+<img src="https://cdn-images-1.medium.com/max/1000/1*lOEJf3tEoWCHYoWEg69A7g.jpeg" width="500px"/>
 
 __Source: https://medium.com/@ChallengeRocket/top-10-of-programming-languages-with-the-highest-salaries-in-2017-4390f468256e__
 
