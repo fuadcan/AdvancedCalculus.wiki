@@ -1,0 +1,1 @@
+As a start page we just write something
