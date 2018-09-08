@@ -6,7 +6,7 @@ R is a statistical programming language that is an extension of non-free S and S
 R doesn't come with an interface but only have a console to run your codes. The lack of a good interface makes it hard to use and distracting users. To have a MATLAB-like view, we will be using Rstudio IDE, a cloth that make R look more beautiful than it is.
 
 #### R
-<img src="R_terminal.png" alt="Drawing" style="width: 300px;"/>
+<img src="R_terminal.png" alt="Drawing" style="width: 300px; height: 500px"/>
 
 #### R with Rstudio
 <img src="rstudio.png" alt="Drawing"/>
