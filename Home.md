@@ -1,1 +1,1 @@
-As a start page we just write something
+Welcome to the Machine Learning in R wiki!
