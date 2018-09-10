@@ -3,7 +3,7 @@
 R is a statistical programming language that is an extension of non-free S and S+ languages. Its name is R-project because it was re-initiated as an open-source (which can also mean free) project by a group of developers after when it has broken its shelf into machine learning, data science and web developing. It was started as a language just as C, C++ or Java but the motivation was to perform mathematical/statistical analysis and visualize data which was (and is) demanding too much effort in other languages.
 
 ## Rstudio
-R doesn't come with an interface but only have a console to run your codes. The lack of a good interface makes it hard to use and distracting users. To have a MATLAB-like view, we will be using Rstudio IDE, a cloth that make R look more beautiful than it is.
+R doesn't come with an interface but only have a console to run your codes. The lack of a good interface makes it hard to use and is distracting users. To have a MATLAB-like view, we will be using Rstudio IDE, a cloth that make R look more beautiful than it is.
 
 #### R
 <img src="R_terminal.png" alt="Drawing" width="500px"/>
