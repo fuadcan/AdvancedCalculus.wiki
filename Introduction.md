@@ -24,19 +24,20 @@ There are several reasons to learn R:
 ### 2. Open Source
 
  - R is open-source.
- - Thus it is adapted to new developments rapidly, and vast majority of the packages are also open-source/free.
+ - So it is adapted to new developments rapidly, and vast majority of the packages are also open-source/free.
 
 ### 3. Community
 
- - R has a wide community that cannot be beaten easily
- - New models, algorithms are adapted rapidly
- - Has a wide spectrum of packages 
- - Any problem in the programs architecture or bugs in package is solved immediately
+ - R has a wide community that cannot be beaten easily.
+ - New models, algorithms are adapted in a short time after they are proposed.
+ - Has a wide spectrum of packages. 
+ - It is easy to find documentation for any function/package.
+ - Any problem in the programs architecture or bugs in package is solved immediately by the developers.
  - The community consists of academicians, professionals whose motivations are gaining reputation instead of growing money. 
  
 ### 4. Popularity and Salary
  - Its popularity have been increasing in the last decade.
- - Due to its strong libraries and ease of use, it is prefered by developers
+ - Due to its strong libraries and ease of use, it is preferred by developers.
 
 <img src="https://cdn-images-1.medium.com/max/1000/1*lOEJf3tEoWCHYoWEg69A7g.jpeg" width="500px"/>
 
