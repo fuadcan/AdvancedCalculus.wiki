@@ -1,9 +1,9 @@
 
 # What is R
-R is a statistical programming language that is an extension of non-free S and S+ languages. Its name is R-project because it was re-initiated as an open-source (which can also mean free) by a group of developers after when it has broken its shelf into machine learning, data science and web developing. It was started as a language just as C, C++ or Java but the motivation was to perform mathematical/statistical analysis and visualize data which was (and is) demanding too much effort in other languages.
+R is a statistical programming language that is an extension of non-free S and S+ languages. Its name is R-project because it was re-initiated as an open-source (which can also mean free) project by a group of developers after when it has broken its shelf into machine learning, data science and web developing. It was started as a language just as C, C++ or Java but the motivation was to perform mathematical/statistical analysis and visualize data which was (and is) demanding too much effort in other languages.
 
 ## Rstudio
-R doesn't come with an interface but only have a console to run your codes. The lack of a good interface makes it hard to use and distracting users. To have a MATLAB-like view, we will be using Rstudio IDE, a cloth that make R look more beautiful than it is.
+R doesn't come with an interface but only have a console to run your codes. The lack of a good interface makes it hard to use and is distracting users. To have a MATLAB-like view, we will be using Rstudio IDE, a cloth that make R look more beautiful than it is.
 
 #### R
 <img src="R_terminal.png" alt="Drawing" width="500px"/>
@@ -24,19 +24,20 @@ There are several reasons to learn R:
 ### 2. Open Source
 
  - R is open-source.
- - Thus it is adapted to new developments rapidly, and vast majority of the packages are also open-source/free.
+ - So it is adapted to new developments rapidly, and vast majority of the packages are also open-source/free.
 
 ### 3. Community
 
- - R has a wide community that cannot be beaten easily
- - New models, algorithms are adapted rapidly
- - Has a wide spectrum of packages 
- - Any problem in the programs architecture or bugs in package is solved immediately
+ - R has a wide community that cannot be beaten easily.
+ - New models, algorithms are adapted in a short time after they are proposed.
+ - Has a wide spectrum of packages. 
+ - It is easy to find documentation for any function/package.
+ - Any problem in the programs architecture or bugs in package is solved immediately by the developers.
  - The community consists of academicians, professionals whose motivations are gaining reputation instead of growing money. 
  
 ### 4. Popularity and Salary
  - Its popularity have been increasing in the last decade.
- - Due to its strong libraries and ease of use, it is prefered by developers
+ - Due to its strong libraries and ease of use, it is preferred by developers.
 
 <img src="https://cdn-images-1.medium.com/max/1000/1*lOEJf3tEoWCHYoWEg69A7g.jpeg" width="500px"/>
 
