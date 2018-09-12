@@ -5,3 +5,4 @@ Advanced Calculus in R
    1. [Installing R and RStudio](Installing_R_and_RStudio)
    1. [Installing Packages](Installing_Packages)
 1. [[AShortIntro]]
+   1. [Plotting Functions](Plotting Functions)
