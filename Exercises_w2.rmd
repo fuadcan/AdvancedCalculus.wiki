@@ -1,0 +1,506 @@
+---
+output:
+  html_document: default
+  pdf_document: default
+  
+
+---
+
+
+# Plotting domains of functions
+For multivariate functions such as $f(x,y)$, there may some values of x and y that don't produce outputs. For example for $f(x,y) = y\ln(x)$ we cannot put x values for $x\leq 0$. To understand the behaviour of the function, it is good to know which values of x$$ and $y$'s are valid for $f(x,y)$ or namely what is the domain of $f(x,y)$.
+
+## Before we start
+It is worth to know common lines before we start to sketch the domains of functions. You can put different pairs of x,y to test whether they hold:
+
+### $y = x\ and\ y = -x$
+
+```{r, echo=FALSE, fig.width=6, fig.height=3}
+ 
+library('ggplot2')
+x <- seq(-20,20,1)
+y <- x
+dat <- data.frame(x,y)
+
+th <- theme_bw()
+vl <- geom_vline(xintercept = 0, colour='gray')
+hl <- geom_hline(yintercept = 0, colour='gray')
+ath <- theme(axis.ticks.length=unit(.25, "cm"))
+scx <- scale_x_continuous(breaks = seq(min(x),max(x),1))
+scy <- scale_y_continuous(breaks = seq(min(y),max(y),1))
+```
+
+
+```{r, echo=FALSE, fig.width=6, fig.height=3}
+library('ggplot2')
+x <- seq(-3,3,length=30)
+y <- x
+dat <- data.frame(x,y)
+p1 <- ggplot(dat, aes(x,y)) + geom_line() + ggtitle('y=x') + th + hl + vl + scx + scy + ath 
+
+x <- seq(-3,3,length=30)
+y <- -x
+dat <- data.frame(x,y)
+p2 <- ggplot(dat, aes(x,y)) + geom_line() + ggtitle('y=-x') + th + hl + vl + scx + scy + ath 
+
+library('gridExtra')
+grid.arrange(p1, p2, ncol=2)
+```
+
+
+
+### $y = x - 1\ and\ y = x + 1$
+```{r, echo=FALSE, fig.width=6, fig.height=3}
+library('ggplot2')
+x <- seq(-3,3,length=30)
+y <- x-1
+dat <- data.frame(x,y)
+p1 <- ggplot(dat, aes(x,y)) + geom_line() + ggtitle('y=x-1') + th + hl + vl + scx + scy + ath 
+
+x <- seq(-3,3,length=30)
+y <- x+1
+dat <- data.frame(x,y)
+p2 <- ggplot(dat, aes(x,y)) + geom_line() + ggtitle('y=x+1') + th + hl + vl + scx + scy + ath 
+
+library('gridExtra')
+grid.arrange(p1, p2, ncol=2)
+```
+
+### $y = x^2 \ and \ y^2 = x $
+
+
+```{r, echo=FALSE, fig.width=6, fig.height=3}
+
+x <- seq(-3,3,length=30)
+y <- x^2
+dat <- data.frame(x,y)
+p1 <- ggplot(dat, aes(x,y)) + geom_line() + ggtitle('y=x^2') + th + hl + vl + scx + scy + ath 
+
+y <- seq(-3,3,length=30)
+x <- y^2
+dat <- data.frame(x,y)
+p2 <- ggplot(dat, aes(x,y)) + geom_path() + ggtitle('x=y^2') + th + hl + vl + scx + scy + ath 
+
+grid.arrange(p1, p2, ncol=2)
+```
+
+
+### Important
+Don't get confused with $y^2 = x \Rightarrow y = \sqrt{x}$. We lose some values of x when taking the root of x. So for the first equation there are negative and positive values of y that holds the equation while for the second there is only positive values of y:
+
+
+```{r, echo=FALSE, fig.width=6, fig.height=3}
+
+
+y <- seq(-3,3,length=30)
+x <- y^2
+dat <- data.frame(x,y)
+p1 <- ggplot(dat, aes(x,y)) + geom_path() + ggtitle('y^2 = x') + th + hl + vl + scx + scy + ath 
+
+x <- seq(0,9,length=50)
+y <- sqrt(x)
+dat <- data.frame(x,y)
+p2 <- ggplot(dat, aes(x,y)) + geom_line() + ggtitle('y = sqrt(x)') + th + hl + vl + scx + scy + ath 
+
+grid.arrange(p1, p2, ncol=2)
+```
+
+
+### $y = x^2 + 1 \ and\ y^2 + 1 = x $
+
+
+```{r, echo=FALSE, fig.width=6, fig.height=6}
+x <- seq(-3,3,length=30)
+y <- x^2 + 1
+dat <- data.frame(x,y)
+p1 <- ggplot(dat, aes(x,y)) + geom_line() + ggtitle('y=x^2 + 1') + th + hl + vl + scx + scy + ath 
+
+y <- seq(-3,3,length=30)
+x <- y^2 + 1
+dat <- data.frame(x,y)
+p2 <- ggplot(dat, aes(x,y)) + geom_path() + ggtitle('x=y^2 + 1') + th + hl + vl + scx + scy + ath 
+
+y <- seq(-3,3,length=30)
+x <- y^2 - 1
+dat <- data.frame(x,y)
+p3 <- ggplot(dat, aes(x,y)) + geom_path() + ggtitle('x=y^2 + 1') + th + hl + vl + scx + scy + ath 
+
+
+x <- seq(-3,3,length=30)
+y <- x^2 - 1
+dat <- data.frame(x,y)
+p4 <- ggplot(dat, aes(x,y)) + geom_line() + ggtitle('y=x^2 + 1') + th + hl + vl + scx + scy + ath 
+
+
+grid.arrange(p1, p2, p3, p4, ncol=2)
+```
+
+
+
+## Exercises - Part 1
+
+Find and sketch the domain of the following functions
+
+### Exercise 1: $\ \ f(x,y) = \sqrt{x+y}$ 
+
+__Solution__: Since $\sqrt{\ \ }$ function is not defined for negative inputs, our domain is $ x+y > 0$, or $ x > -y $, or $ y < -x $ 
+
+_The sketch_: To sketch this function:
+
+1. We will first start with plotting $y = -x$, then shade the region of our domain. The y = -x function is the symmetric of y = x, for every value of x, you will get y=-x, i.e. for x=[-3,2,-1,0,1,2], y=[3,2,1,0,-1,-2]
+2. Then we will determine which side of the line is our domain:
+
+
+```{r, echo=FALSE, fig.width=6, fig.height=3}
+
+x <- seq(-3,3,length=30)
+y <- -x
+dat <- data.frame(x,y)
+p1 <- ggplot(dat, aes(x,y)) + geom_line() + ggtitle('Step 1: y=-x') + th + hl + vl + scx + scy + ath 
+
+x <- seq(-3,3,length=30)
+y <- -x
+dat <- data.frame(x,y)
+p2 <- ggplot(dat, aes(x,y)) + geom_path() + ggtitle('Step 2: y<-x') + geom_ribbon(aes(ymin = -3, ymax = y), fill = "blue", alpha = .5) + th + hl + vl + scx + scy + ath 
+
+
+grid.arrange(p1, p2, ncol=2)
+```
+
+
+We shaded the left area because all values of $y$ that is less than $-x$ are in our domain; e.g. for (x,y) pairs, (1,-2), (1,-3) etc.
+
+Another way to imagine which part to shade is to remember that $y = -x -1, y= -x-2$ etc. are all $y < -x$. This is the left part.
+
+### Exercise 2: $\ \ f(x,y) = \ln(9-x^2-9y^2)$
+
+Since input of an ln function cannot be 0 or negative we have:
+
+$$x^2 + 9y^2 < 9$$
+
+which is a formula of an ellipse. To sketch this formula we will first take $x^2 + 9y^2 = 9$, later find the extreme points by setting $y = 0$ and then $x = 0$ as follows:
+
+1. For $y = 0$, we have $x^2 = 9$. Thus $$ y=0 \Rightarrow x=\{-3,3\}$$
+2. For $x = 0$, we have $9y^2 = 9$. Thus $$ x=0 \Rightarrow y=\{-1,1\}$$
+
+So we now detected 4 extreme points for our sketch: 
+
+
+```{r, echo=FALSE, fig.width=4.5, fig.height=4.5}
+
+dat <- data.frame(x=c(0,0,-3,3), y= c(-1,1,0,0))
+p1 <- ggplot(dat, aes(x,y),fill='blue') + geom_point() + th + hl + vl + scx + scy + ath + xlim(-3,3) + ylim(-3,3)
+
+p1
+```
+
+We know that this is a formula of an ellipse but on the other hand it is obvious that the lines connecting these points are quadratic (curvy). By connecting these lines we can sketch $x^2 + 9y^2 = 9$.
+
+Next we will determine whether interior or exterior of our ellipse is our domain. It is obvious that for $x^2 + 9y^2 = k$, k<9, we will have a narrower ellipse. Hence our domain is the interior of the ellipse:
+
+
+```{r echo=FALSE}
+circleFun <- function(center = c(0,0),diameter = 1, npoints = 100, elx=1, ely=1){
+  r = diameter / 2
+  tt <- seq(0,2*pi,length.out = npoints)
+  xx <- center[1] + ely * r * cos(tt)
+  yy <- center[2] + elx * r * sin(tt)
+  return(data.frame(x = xx, y = yy))
+}
+```
+
+
+```{r, echo=FALSE, fig.width=6, fig.height=3}
+
+dat <- circleFun(c(0,0),2,npoints = 100,elx=1,ely=3)
+p1 <- ggplot(dat, aes(x,y),fill='blue') + geom_path() + ggtitle('Step 1: x^2+9y^2=9') + th + hl + vl + scx + scy + ath + 
+xlim(-3,3) + ylim(-3,3)
+
+p2 <- ggplot(dat, aes(x,y),fill='blue') + geom_path(linetype="dotted") + ggtitle('Step 2: x^2+9y^2<9') + th + hl + vl + scx + scy + ath + 
+xlim(-3,3) + ylim(-3,3) + geom_polygon(data = dat,aes(x = x,y = y),fill = "lightblue",alpha = 0.5)
+
+
+grid.arrange(p1, p2, ncol=2)
+```
+
+### Exercise 3: $\ f(x,y) = \sqrt{1-x^2} - \sqrt{1-y^2} $  
+
+Since input of a \sqrt{ } function cannot be less than 0 we have $1-x^2 > 0 \text{ and } 1-y^2 >0 $ or:
+
+$$x^2 < 1 \text{ and } y^2 < 1 $$
+
+We have two distinct interval, in other words x and y doesn't have a joint condition. So our conditions are:
+
+1. $x \in (-1,1)$ and
+2. $ y \in (-1,1) $ 
+
+So our domain sketch would be
+
+
+```{r, echo=FALSE, fig.width=4.5, fig.height=4.5}
+
+dat <- data.frame(x=c(-1,1,1,-1,-1), y= c(-1,-1,1,1,-1))
+p1 <- ggplot(dat, aes(x,y)) + geom_path(linetype='dotted') + geom_polygon(data = dat,aes(x = x,y = y),fill = "lightblue",alpha = 0.5) + ggtitle('-1<x<1 & -1<y<1') +
+th + hl + vl + scx + scy + ath + xlim(-2,2) + ylim(-2,2)
+p1
+```
+
+
+### Exercise 4: $\ f(x,y) = \sqrt{y} + \sqrt{1-x^2-y^2} $  
+
+Since input of a \sqrt{ } function cannot less than 0 we have the following conditions:
+
+1. $y \geq 0$ and
+2. $x^2 + y^2 \leq 1$
+
+* Our first condition is easy to plot; regardless of the value of x (ignoring its relation with the second condition for now), y must be greater than or equal to 0
+* Our second condition is very similar to Exercise 2. Here instead of an ellipse we have a circle. Thus
+
+
+```{r, echo=FALSE, fig.width=6, fig.height=3}
+
+x <- seq(-3,3,length=30)
+y <- rep(0,30)
+dat <- data.frame(x,y)
+p1 <- ggplot(dat, aes(x,y)) + th + hl + vl + scx + scy + ath + geom_line(colour='black') +
+xlim(-3,3) + ylim(-3,6) + ggtitle('y>=0') +  geom_ribbon(aes(ymin = y, ymax = rep(6,30)), fill = "blue", alpha = .5)
+
+
+dat <- circleFun(c(0,0),2,npoints = 100,elx=1,ely=1)
+p2 <- ggplot(dat, aes(x,y),fill='blue') + geom_path(linetype='dotted') + ggtitle('x^2+y^2<1') + th + hl + vl + scx + scy + ath + 
+xlim(-2,2) + ylim(-2,2) + geom_polygon(data = dat,aes(x = x,y = y),fill = "lightblue",alpha = 0.5)
+
+grid.arrange(p1, p2, ncol=2)
+```
+
+
+So the intersection of these two regions is:
+
+
+```{r, echo=FALSE, fig.width=4.5, fig.height=4.5}
+
+x <- seq(-1,1,length=30)
+y <- sqrt(1-x^2)
+dat <- data.frame(x,y)
+p1 <- ggplot(dat, aes(x,y)) + th + hl + vl + scx + scy + ath + geom_line(linetype='dotted',colour='black') +
+xlim(-1.5,1.5) + ylim(-1.5,1.5) + ggtitle(expression(y>=0 &  x^2+y^2<1)) +  geom_ribbon(aes(ymin = 0, ymax = y), fill = "lightblue", alpha = .75)
+
+p1
+```
+
+
+## Exercises - Part 2
+
+Sketch the graph of the following functions:
+
+### Exercise 5: $f(x,y) = 10 - 4x - 5y$
+Before sketching it is best to understand general behaviour of the function. It can be seen that this function is not bounded, so for any value of k,  $f(x,y) = k = 10 - 4x - 5y $, the function is defined. It is a general form of a plane, $ax+by+c$.
+
+To sketch a plane we start with rewriting formula in form of $4x+5y+z=10$. By setting each variable to 0 one by one we can draw the graph
+
+1. For $x=0$, we have $z=10-5y$:
+
+For this case when y=0, z=10; when z=0, y= 2. So it is the line passes through (0,2,0) and (0,0,10) for (x,y,z).
+
+2. For $y=0$, we have $z=10-4y$
+
+For this case when x=0, z=10; when z=0, x= 2.5. So it is the line passes through (2.5,0,0) and (0,0,10) for (x,y,z).
+
+3. For $z=0$, we have $y=2-\frac45x$
+
+For this case when y=0, x=2.5; when x=0, y= 2. So it is the line passes through (0,2,0) and (2.5,0) for (x,y,z).
+
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+library('plotly')
+y <- seq(0,2,length=10)
+z <- 10-5*y
+x <- rep(0,10)
+dat <- data.frame(x,y,z)
+p1 <- plot_ly(dat, x = ~x, y = ~y, z = ~z, type = 'scatter3d', mode = 'lines',name='z=10-5y',
+             line = list(width = 3, color = ~c, colorscale = 'Viridis'))
+
+
+x <- seq(0,2.5,length=10)
+z <- 10-4*x
+y <- rep(0,10)
+dat <- data.frame(x,y,z)
+p2 <- add_lines(p1,data = dat,x = ~x, y = ~y, z = ~z,name='z=10-4x')
+
+
+x <- seq(0,2.5,length=10)
+y <- 2-4/5*x
+z <- rep(0,10)
+dat <- data.frame(x,y,z)
+p3 <- add_lines(p2,data = dat,x = ~x, y = ~y, z = ~z,name='y=2-(4/5)x')
+
+p1
+p2
+p3
+```
+
+We have drawn edges of our surface. The region inside satisfies the function $10 - 4x - 5y $ for different x,y pairs. Thus our surface is:
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+library('plotly')
+y <- seq(0,2,length=10)
+z <- 10-5*y
+x <- rep(0,10)
+dat <- data.frame(x,y,z)
+cumdat <- dat
+
+x <- seq(0,2.5,length=10)
+z <- 10-4*x
+y <- rep(0,10)
+dat <- data.frame(x,y,z)
+cumdat <- rbind(cumdat,dat)
+
+
+x <- seq(0,2.5,length=10)
+y <- 2-4/5*x
+z <- rep(0,10)
+dat <- data.frame(x,y,z)
+cumdat <- rbind(cumdat,dat)
+
+p <- plot_ly(data=cumdat,x = ~x, y = ~y, z = ~z, type = 'mesh3d')
+p
+```
+
+### Exercise 6: $f(x,y) = \sqrt{16-x^2 - 16y^2}$
+
+Before sketching this function it is best to guess what the outcome is. Here the output of the function $z$  cannot be negative because of the $\sqrt{\  }$ term and the maximum value of z can be 4. Besides we have a function of $x^2+16y^2=16-z^2$ for $z \in [0,4]$, so for each value of $z$ we will have $x^2+16y^2=k$ which is an ellipse. By combining the two observations we can see that the surface would be a half ellipsoid. We begin by finding bounds of our surface
+
+1. For $y=0$, we have $x^2 + z^2=16. Since we know that we don't have negative values for $z$, this is a half circle.
+
+2. For $x=0$, we have $16y^2 + z^2=16$. Since we know that we don't have negative values for $z$, this is a half ellipse.
+
+3. For $z=0$, we have $x^2+16y^2=16$. This is a formula of an ellipse.
+
+4. Moreover for z=4, we have x=y=0. So by combining these one by one we can sketch:
+
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+p1dat <- circleFun(npoints=60,diameter=8)
+colnames(p1dat) <- c('x','z')
+p1dat <- p1dat[p1dat$z>=0,]
+p1dat$y <- 0
+
+
+p2dat <- circleFun(ely=.25,diameter = 8,npoints=60)
+colnames(p2dat) <- c('y','z')
+p2dat <- p2dat[p2dat$z>=0,]
+p2dat$x <- 0
+
+p3dat <- circleFun(elx=.25,diameter = 8,npoints=30)
+p3dat$z <- 0
+
+library('plotly')
+
+p1 <- plot_ly(p1dat, x = ~x, y = ~y, z = ~z, type = 'scatter3d', mode = 'lines',name='x^2 + z^2 = 16',
+             line = list(width = 3, color = ~c, colorscale = 'Viridis'))
+
+p2 <- add_lines(p1,data = p2dat,x = ~x, y = ~y, z = ~z,name='16y^2 + z^2=16')
+
+p3 <- add_paths(p2,data = p3dat,x = ~x, y = ~y, z = ~z,name='x^2+16y^2=16')
+
+
+p1
+p2
+p3
+```
+
+We have drawn edges of our surface. The region inside satisfies the function $sqrt{16-x^2-16y^2} $ for different x,y pairs. Thus our surface is:
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+library('plotly')
+nps <- 500
+p1dat <- circleFun(npoints=nps,diameter=8)
+colnames(p1dat) <- c('x','z')
+p1dat <- p1dat[p1dat$z>=0,]
+p1dat$y <- 0
+
+
+p2dat <- circleFun(ely=.25,diameter = 8,npoints=nps)
+colnames(p2dat) <- c('y','z')
+p2dat <- p2dat[p2dat$z>=0,]
+p2dat$x <- 0
+
+p3dat <- circleFun(elx=.25,diameter = 8,npoints=nps)
+p3dat$z <- 0
+
+dat <- rbind(p1dat,p2dat,p3dat)
+
+p <- plot_ly(data=dat,x = ~x, y = ~y, z = ~z, type = 'mesh3d',
+intensity = seq(0,1,,nrow(dat)),color = seq(0,1,,nrow(dat)),colors = colorRamp(rainbow(nrow(dat))))
+p
+```
+
+### Exercise 7: $f(x,y) = \sqrt{x^2 + y^2} $
+
+Before sketching this function it is best to guess what the outcome is because writing the function in form of $z^2=x^2+y^2$ is not going to help us a lot. To begin with, the output of the function $z$  cannot be negative because of the $\sqrt{\  }$ term and $z \in [0,\infty)$. As in previous examples, we will set x and y to 0 and plot some bounds to our surface. But for $z=0$, we have x=y=0. So here we will imagine different (arbitrary) values of z and the corresponding x,y lines/curves for these values:
+
+1. For $y=0$, we have $z^2 = y^2 \Rightarrow z = \abs{y}.
+
+2. For $x=0$, we have $z^2 = y^2 \Rightarrow z = \abs{x}.
+
+3. For $z=0$, x=y=0.
+
+4. For $z=1$, we have $x^2+y^2=1$, a circle with radius 1. (In your plots you don't have to plot this. We write here to make it easier to grasp)
+
+5. For $z=4$, we have $x^2+y^2=16$, a circle with radius 4. So by combining these one by one we can sketch:
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+library('plotly')
+y <- seq(-4,4,length=30)
+z <- abs(y)
+x <- rep(0,30)
+p1dat <- data.frame(x,y,z)
+p1 <- plot_ly(p1dat, x = ~x, y = ~y, z = ~z, type = 'scatter3d', mode = 'lines',name='z=abs(y)',
+             line = list(width = 3, color = ~c, colorscale = 'Viridis'))
+
+x <- seq(-4,4,length=30)
+z <- abs(x)
+y <- rep(0,30)
+p2dat <- data.frame(x,y,z)
+p2 <- add_lines(p1,data = p2dat,x = ~x, y = ~y, z = ~z,name='z=abs(x)')
+
+nps <- 30
+p3dat <- circleFun(npoints=nps,diameter=2)
+p3dat$z <- 1
+
+p3 <- add_paths(p2,data = p3dat,x = ~x, y = ~y, z = ~z,name='x^2+y^2=1')
+
+nps <- 30
+p4dat <- circleFun(npoints=nps,diameter=8)
+p4dat$z <- 4
+
+p4 <- add_paths(p3,data = p4dat,x = ~x, y = ~y, z = ~z,name='x^2+y^2=1')
+
+p1
+p2
+p3
+p4
+```
+
+We have drawn the sketch of our surface. By filling the region we have:
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+library('plotly')
+y <- seq(-4,4,length=30)
+z <- abs(y)
+x <- rep(0,30)
+p1dat <- data.frame(x,y,z)
+
+x <- seq(-4,4,length=30)
+z <- abs(x)
+y <- rep(0,30)
+p2dat <- data.frame(x,y,z)
+
+nps <- 30
+p3dat <- circleFun(npoints=nps,diameter=8)
+p3dat$z <- 4
+
+
+p <- plot_ly(data=rbind(p1dat,p2dat,p3dat),x = ~x, y = ~y, z = ~z, type = 'mesh3d',
+intensity = seq(0,1,,90),color = seq(0,1,,90),colors = colorRamp(rainbow(90)))
+
+p
+```

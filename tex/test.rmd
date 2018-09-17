@@ -1,0 +1,493 @@
+---
+output:
+  html_document: default
+  fig_height: 4
+  fig_width: 4
+  pdf_document: default
+---
+
+# Variables in R
+There is a wide range of variables in R but just few of them are essential for our course to know while the rest may be important due to the content of your work. We will be focusing on numeric, character, matrix, array and dataframe and meanwhile we will be introducing some useful functions.
+
+### Before we begin 
+
+There are syntatic notes that we must know. 
+
+In R, you can use `=` or `<-` to define a variable as we will see below. They function the same but for being more R style cool guy programmer we will be using `<-`. But more importantly it is the only syntax you can see on the net. On the other hand `->` is also available to assign the left hand side to right but is not used.
+
+Other notes:
+* `x == y`: logical statement for x is y
+* `x > y` : logical statement for x is greater than y
+* `x < y` : logical statement for x is less than  y
+* `x >= y`: logical statement for x is greater than or equal to y
+* `x <= y`: logical statement for x is less than or equal to y
+* `x != y`: logical statement for x is not equal to y 
+
+## Numeric
+The numeric class covers both scalars and vectors, so we will mean no difference between the two:
+
+
+```{r}
+x <- 5
+class(x)
+```
+
+
+```{r}
+x <- c(1,4,6)
+class(x) # Vectors are all multivariate numeric
+```
+
+There are three ways to define a vector:
+* `c()`: creates custom vector
+* m:n : creates a sequence from `m` to `n`
+* `seq()`: creates a sequence that allows for more flexibility
+
+
+```{r}
+x <- 1:10
+x
+```
+
+
+```{r}
+x <- 10:1
+x
+```
+
+
+```{r}
+x <- seq(1,10)
+x
+```
+
+
+```{r}
+x <- seq(1,10,3)
+x
+```
+
+
+```{r}
+x <- seq(10,1,-2)
+x
+```
+
+
+```{r}
+sample(1:10) # shuffles the vector 1:10
+# or just sample(10)
+sample(12:21)
+```
+
+### Indice Operations
+
+
+```{r}
+x <- seq(1,20,2)
+x[c(1,6,2)] # returns 1st, 6th and 2nd elements of vector x
+x[c(1,2,6)] # returns 1st, 2nd and 6th elements of vector x
+```
+
+
+```{r}
+# Alternatively you can use logical operators for indexing. This returns the elements that meets the criterion.
+ind <- x < 10
+ind
+x[ind]
+```
+
+
+```{r}
+# Or just
+x[x < 10]
+```
+
+
+```{r}
+### Inspecting a variable
+x <- sample(25)
+x
+head(x) # returns the first 6 elements of x
+tail(x) # returns the last 6 elements of x
+head(x,10) # returns the first 10 elements of x
+tail(x,10) # returns the last 10 elements of x
+```
+
+### Sums, multiplications, subtractions, divisions
+Contrary to other programming languages, R does elementwise operation by default. For example in other languages `*` can apply matrix multiplication to vectors, whereas in R it does scalar multiplication to each element.
+
+
+```{r}
+vect  <- 5 + 1:20
+vect
+```
+
+
+```{r}
+vect  <- 5 - 1:20
+vect
+```
+
+
+```{r}
+vect  <- 5 * 1:20
+vect
+```
+
+
+```{r}
+vect  <- 5 / 1:20
+print(vect)
+```
+
+Don't get confused with print. We added just for purpose of presentation. The numbers in `[]` indicates the index of the first element in the row.
+
+*Note:* We will see matrix multiplication later in this course when needed.
+
+
+```{r}
+options(repr.plot.width=4, repr.plot.height=4) # don't use in your code! It is for only presentation!
+plot(vect)
+```
+
+
+```{r}
+#
+vect <- vect + rnorm(20)
+head(vect)
+plot(vect)
+#
+```
+
+
+```{r}
+exchangeRate <- 100 + cumsum(rnorm(50))
+plot(exchangeRate,type='l')
+```
+
+## Character
+As for numeric, character can indicate a letter ora vector of letters. A character variable can be defined in 2 ways; either by using " or using ':
+
+
+```{r}
+x <- 'a'
+x
+class(x)
+```
+
+
+```{r}
+x <- "a"
+x
+class(x)
+```
+
+
+```{r}
+x <- "1"
+x
+class(x)
+```
+
+
+```{r}
+x <- c("a","b","c")
+x
+class(x)
+```
+
+### String manipulation
+There will be a couple of times we will need to manipulate strings to have an organized output or report. Here are basic functions in R that are used for manipulating strings:
+
+* paste0(): Used to concatenate strings
+* strsplit(): Used to divide strings
+* substr(): Used to extract a part of a given string
+* gsub()  : Used to substitute a given pattern with another
+* grepl() : Used for finding indices of a list that involves a given pattern
+* as.numeric(): Converts character to numeric
+* as.character(): Converts numeric to character
+
+
+```{r}
+x <- letters # english lower case letters
+x <- LETTERS # english upper case letters
+head(x)
+x_collapsed <- paste0(LETTERS,collapse = "-")
+```
+
+
+```{r}
+users <- paste0("User","-",1:10)
+users
+```
+
+
+```{r}
+##
+userStats <- rnorm(10)
+names(userStats) <- users
+userStats
+
+```
+
+
+```{r}
+class(userStats)
+```
+
+
+```{r}
+userIndex <- names(userStats)
+userIndex
+```
+
+
+```{r}
+userIndex <- names(userStats)
+userIndex
+
+userIndex <- substr(userIndex,6,7)
+userIndex <- as.numeric(userIndex)
+userIndex
+```
+
+#### Or
+
+
+```{r}
+userIndex <- names(userStats)
+userIndex
+
+userIndex <- strsplit(userIndex,"-")
+userIndex <- sapply(userIndex,function(i) i[2]) # an advanced function
+userIndex <- as.numeric(userIndex)
+userIndex
+                    
+```
+
+### Indexing and Slicing
+
+
+```{r}
+x <- letters
+x[-(1:10)]
+x[-c(2,4,6)]
+x[-c(2,4,6:length(x))]
+```
+
+
+```{r}
+## Subscripts ##
+fruits <- c(rep("Apples",3),rep("Bananas",3),rep("Oranges",4))
+fruits <- sample(fruits)
+fruits
+```
+
+
+```{r}
+fruits[1:5]
+```
+
+
+```{r}
+sub_fruits  <- fruits[fruits == "Apples"]
+sub_fruits
+sub_fruits2 <- fruits[fruits %in% c("Apples","Oranges")]
+sub_fruits2
+sub_fruits3 <- fruits[grepl("e",fruits)] # the elements containing string e
+sub_fruits3
+sub_fruits4 <- fruits[grepl("^A",fruits)] # the elements starts with A
+sub_fruits4
+sub_fruits5 <- fruits[grepl(".*a",fruits)] # the elements containing a
+sub_fruits5
+sub_fruits6 <- fruits[grepl(".*[Aa]",fruits)] # the elements containing A or a
+sub_fruits6
+```
+
+## Matrices
+Matrices in R are nothing more than binded vectors. The widely used Here are basic functions used for creating and manipulating matrices:
+
+* matrix() is used to create matrices
+* cbind() is used to bind a matrix or a vector columnwise with another matrix or vector
+* rbind() is used to bind a matrix or a vector rowwise with another matrix or vector
+* nrow() returns number of rows of the matrix
+* ncol() returns number of columns of the matrix
+* dim() returns number of rows and columns of the matrix
+
+
+```{r}
+x <- matrix(1:30) # by default creates a 30x1 column vector 
+x <- matrix(1:30,5) # with 5 rows
+x
+```
+
+
+```{r}
+x <- matrix(1:30,,5) # with 5 columns
+x
+
+```
+
+
+```{r}
+x <- matrix(,3,4) # matrix of NA
+x
+```
+
+
+```{r}
+x <- matrix(0,3,4) # matrix of zeros
+x
+```
+
+
+```{r}
+x <- matrix(sample(30),5) # matrix of shuffled numbers of 1 to 30
+x
+```
+
+
+```{r}
+dim(x)
+nrow(x)
+ncol(x)
+```
+
+### Generating Matrices
+
+
+```{r}
+x <- seq(-3,3,.1)
+y <- x^2
+
+dat <- cbind(x,y)
+dat
+```
+
+
+```{r}
+plot(dat)
+```
+
+
+```{r}
+colnames(dat)
+```
+
+
+```{r}
+colnames(dat) <- c('x', 'f(x)')
+plot(dat)
+```
+
+### Slicing Matrices 
+Let's enlarge our data by adding new columns:
+
+
+```{r}
+dat <- cbind(dat, rnorm(nrow(dat)), 1:nrow(dat))
+colnames(dat) <- c('x', 'f(x)', 'y', 'z')
+```
+
+
+```{r}
+dat
+```
+
+
+```{r}
+dat[,1] # returns the first column of dat
+dat[,2] # returns the second column column of dat
+dat[,ncol(dat)] # returns the last column of dat
+dat[,2:4] # returns a matrix consists of columns 2 to 4
+dat[,c(2,4)] # returns a matrix consists of columns 2 and 4
+```
+
+
+```{r}
+dat[2,3] # returns the variable on row 2 and column 3
+dat[1:10,] # returns a matrix that is the first 10 rows of the original matrix
+head(dat,12)  # returns a matrix that is the first 12 rows of the original matrix
+dat[c(2:10,20:28),] # guess what? Yes, returns a matrix consisting the rows 2 to 10 and 20 to 28 of the original one
+dat[20:nrow(dat),] # returns last 21 rows of the original matrix
+```
+
+### Important note
+A matrix cannot handle more than one class of objects. If you bind a vector of characters, then all the numbers will be converted into characters:
+
+
+```{r}
+lts <- sample(letters,size = nrow(dat), replace = T) # shuffled lowercase letters with amount of number of rows in dat
+lts
+```
+
+
+```{r}
+print(cbind(dat, lts))
+```
+
+## DataFrames
+DataFrames are most commonly used data objects in R. It is flexible; contrary to matrix objects, it can contain more than 1 class of objects.
+
+
+```{r}
+dat    <- data.frame(dat)
+newdat <- cbind(dat,lts)
+print(newdat)
+```
+
+
+```{r}
+class(newdat)
+```
+
+
+```{r}
+class(newdat$x)
+```
+
+
+```{r}
+class(newdat$lts) # returns factor (a new class which is an ordered string data. Don't get confused. Just a detail)
+```
+
+Instead of using cbind, you can also add new data to data.frame as follows: 
+
+
+```{r}
+newdat$yetanothernewseries <- rnorm(nrow(dat))
+```
+
+
+```{r}
+newdat
+```
+
+
+```{r}
+library('plotly')
+y <- seq(0,2,length=10)
+z <- 10-5*y
+x <- rep(0,10)
+dat <- data.frame(x,y,z)
+p1 <- plot_ly(dat, x = ~x, y = ~y, z = ~z, type = 'scatter3d', mode = 'lines',name='z=10-5y',
+             line = list(width = 3, color = ~c, colorscale = 'Viridis'))
+
+
+x <- seq(0,2.5,length=10)
+z <- 10-4*x
+y <- rep(0,10)
+dat <- data.frame(x,y,z)
+p2 <- add_lines(p1,data = dat,x = ~x, y = ~y, z = ~z,name='z=10-4x')
+
+
+x <- seq(0,2.5,length=10)
+y <- 2-4/5*x
+z <- rep(0,10)
+dat <- data.frame(x,y,z)
+p3 <- add_lines(p2,data = dat,x = ~x, y = ~y, z = ~z,name='y=2-(4/5)x')
+
+subplot(p1,p2,p3)
+
+```

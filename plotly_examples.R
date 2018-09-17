@@ -22,7 +22,24 @@ p
 
 
 
-x <- seq(-3, 3, .01)
+x <- seq(-3, 3, length=20)
+y <- x
+z <- outer(x, y, function(x,y) cos(x^2 + y^2) / (1 + x^2 + y^2))
+# z[is.na(z)] <- 0
+p <- plot_ly(z = ~z) 
+p <- add_surface(p)
+p
+
+x <- seq(-10, 10, length=50)
+y <- seq(-10, 10, length=50)
+z <- outer(x, y, function(x,y) x^2+4*y^2)
+# z[is.na(z)] <- 0
+p <- plot_ly(z = ~z) 
+p <- add_surface(p)
+p
+
+
+x <- seq(-3, 3, length=20)
 y <- x
 z <- outer(x, y, function(x,y) sqrt(9-x^2-y^2))
 # z[is.na(z)] <- 0
@@ -30,6 +47,24 @@ p <- plot_ly(z = ~z)
 p <- add_surface(p)
 p
 
+
+library('plotly')
+x <- seq(-3, 3, length=50)
+y <- x
+z <- outer(x, y, function(x,y) .5*sqrt(36-9*x^2-36*y^2))
+z[is.na(z)] <- 0
+p <- plot_ly(z = ~z) 
+p <- add_surface(p)
+p
+
+library('ggplot2')
+x <- seq(-3, 3, length=50)
+y <- x
+z <- outer(x, y, function(x,y) 6-3*x-2*y)
+dat <- data.frame(x,y,z)
+# z[is.na(z)] <- 0
+v <- ggplot(dat, aes(~x, ~y, z=~z))
+v + geom_contour()
 
 
 x <- seq(-10, 10, length = 10)
@@ -40,12 +75,32 @@ p <- plot_ly(z = ~z, x=~x, y=~y, )
 p <- add_surface(p)
 p
 
-
 x <- seq(-10, 10, length = 10)
 y <- x
-z <- outer(x, y, function(x,y) sqrt(x+y+1)/(x-1))
+z <- outer(x, y, function(x,y) y^2)
 # z[is.na(z)] <- 0
-p <- plot_ly(z = ~z, x=~x, y=~y, ) 
+p <- plot_ly(z = ~z, x=~x, y=~y) 
+p <- add_surface(p)
+p
+
+
+
+x <- seq(-10, 10, length = 100)
+y <- x
+z <- outer(x, y, function(x,y) 4*(1-x^2-y^2/9))
+# z[is.na(z)] <- 0
+p <- plot_ly(z = ~z, x=~x, y=~y) 
+p <- add_surface(p)
+p
+
+
+x <- seq(-10, 10, length = 50)
+y <- x + 1
+dat <- cbind(x,y)
+dat <- dat[x<y,]
+z <- outer(dat[,1], dat[,2], function(x,y) sqrt(x+y+1)/(x-1))
+# z[is.na(z)] <- 0
+p <- plot_ly(z = ~z, x=~x, y=~y) 
 p <- add_surface(p)
 p
 
